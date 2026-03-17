@@ -1,8 +1,10 @@
 import './App.css';
 import Card from './component/Card';
 import New from './component/NewProduct';
+import { useState } from 'react';
+
 function App() {
-  const data=[{
+  const [data, setData] = useState([{
     name:"Kurkure",
     date:"1999",
     company:"PepsiCo"
@@ -26,10 +28,24 @@ function App() {
     company:"Cadbury"
 
   }
-]
+]);
+
+function onSaveProduct(newProductData){
+    console.log("i am inside App.js");
+    console.log(newProductData);
+    
+    // Add the new product to the existing data
+    const newProduct = {
+      name: newProductData[0].newTitle,
+      date: newProductData[0].newDate,
+      company: newProductData[0].newCompany // You can modify this or add a company field to the form
+    };
+    
+    setData(prevData => [...prevData, newProduct]);
+}
   return (
   <div className='flex flex-col justify-center items-center m-4'>
-    <New></New>
+    <New onSave={onSaveProduct}></New>
     <Card product={data}></Card>
   </div>
   );
